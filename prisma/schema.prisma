@@ -1,0 +1,82 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model InterviewTemplate {
+  id                 String             @id @default(cuid())
+  name               String
+  topic              String
+  knowledgeBase      String
+  knowledgeBaseFiles String             @default("[]")
+  extractionFields   String
+  requiredQuestions  String
+  interestAreas      String
+  identityPrompt     String             @default("")
+  personalityConfig  String             @default("{\"conversational\":65,\"friendly\":60,\"curiosityDepth\":70,\"guidanceAdvisory\":65,\"paceReflective\":55,\"governanceAssurance\":60,\"confidenceCautious\":60}")
+  seedScript         String
+  model              String             @default("gpt-5.1")
+  createdAt          DateTime           @default(now())
+  updatedAt          DateTime           @updatedAt
+  sessions           InterviewSession[]
+}
+
+model InterviewSession {
+  id             String            @id @default(cuid())
+  templateId     String
+  template       InterviewTemplate @relation(fields: [templateId], references: [id], onDelete: Cascade)
+  status         String            @default("active")
+  transcript     String            @default("[]")
+  extractedDraft String            @default("{}")
+  summaryDraft   String            @default("")
+  missingFields  String            @default("[]")
+  reviewState    String            @default("draft")
+  createdAt      DateTime          @default(now())
+  updatedAt      DateTime          @updatedAt
+  voiceSessions  VoiceSession[]
+}
+
+model WebhookConfig {
+  id        String   @id @default(cuid())
+  targetUrl String
+  secret    String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model VoiceSession {
+  id                 String           @id @default(cuid())
+  interviewSessionId String
+  interviewSession   InterviewSession @relation(fields: [interviewSessionId], references: [id], onDelete: Cascade)
+  providerCallId     String?
+  providerSessionId  String?
+  status             String           @default("connecting")
+  model              String
+  voice              String
+  startedAt          DateTime         @default(now())
+  endedAt            DateTime?
+  failureReason      String?
+  createdAt          DateTime         @default(now())
+  updatedAt          DateTime         @updatedAt
+  events             VoiceEvent[]
+}
+
+model VoiceEvent {
+  id             String       @id @default(cuid())
+  voiceSessionId String
+  voiceSession   VoiceSession @relation(fields: [voiceSessionId], references: [id], onDelete: Cascade)
+  eventType      String
+  providerEventId String?
+  providerItemId String?
+  role           String?
+  text           String?
+  rawEvent       String
+  createdAt      DateTime     @default(now())
+
+  @@index([voiceSessionId, eventType])
+  @@index([voiceSessionId, providerItemId])
+}

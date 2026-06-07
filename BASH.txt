@@ -1,0 +1,2 @@
+cd C:\Users\garat\Downloads\Ai-Interviewer
+npm.cmd run dev -- --port 3000

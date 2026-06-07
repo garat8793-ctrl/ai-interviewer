@@ -1,0 +1,14 @@
+{
+  "workspace": "C:\\Users\\garat\\Downloads\\Ai-Interviewer\\presentations\\ai-interviewer-exec",
+  "pptx": "C:\\Users\\garat\\Downloads\\Ai-Interviewer\\presentations\\ai-interviewer-exec\\output\\output.pptx",
+  "checks": {
+    "output_hygiene": {
+      "output_dir": "C:\\Users\\garat\\Downloads\\Ai-Interviewer\\presentations\\ai-interviewer-exec\\output",
+      "unexpected_files": []
+    }
+  },
+  "failures": [
+    "PPTX package inspection failed: unzip -Z1 C:\\Users\\garat\\Downloads\\Ai-Interviewer\\presentations\\ai-interviewer-exec\\output\\output.pptx failed"
+  ],
+  "warnings": []
+}

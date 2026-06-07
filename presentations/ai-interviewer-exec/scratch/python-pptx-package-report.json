@@ -1,0 +1,28 @@
+{
+  "pptx": "C:\\Users\\garat\\Downloads\\Ai-Interviewer\\presentations\\ai-interviewer-exec\\output\\output.pptx",
+  "checks": {
+    "slide_count": 8,
+    "media": [
+      {
+        "name": "ppt/media/image.png",
+        "bytes": 92158,
+        "png_header": true
+      }
+    ],
+    "placeholder_text": [],
+    "slide_number_placeholders": [],
+    "preview_count": 8,
+    "preview_bytes": {
+      "slide-01.png": 61041,
+      "slide-02.png": 91725,
+      "slide-03.png": 86123,
+      "slide-04.png": 89731,
+      "slide-05.png": 88328,
+      "slide-06.png": 123059,
+      "slide-07.png": 96191,
+      "slide-08.png": 100579
+    }
+  },
+  "failures": [],
+  "warnings": []
+}
